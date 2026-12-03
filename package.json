@@ -1,0 +1,30 @@
+{
+  "name": "frameworklab",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Laboratorio de componentes reutilizables: base de datos, backend y frontend.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run prisma:migrate -w @frameworklab/api",
+    "db:studio": "npm run prisma:studio -w @frameworklab/api",
+    "dev:api": "npm run dev -w @frameworklab/api",
+    "dev:web": "npm run dev -w @frameworklab/web",
+    "build": "npm run build -w @frameworklab/ui && npm run build -w @frameworklab/api && npm run build -w @frameworklab/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "dev": "concurrently -n ui,api,web -c magenta,cyan,green \"npm:dev:ui\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:ui": "npm run dev -w @frameworklab/ui",
+    "setup": "npm install && npm run db:up && npm run db:migrate && npm run build -w @frameworklab/ui"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

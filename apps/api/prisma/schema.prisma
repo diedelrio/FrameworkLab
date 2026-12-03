@@ -1,0 +1,88 @@
+// FrameworkLab - esquema de identidad reutilizable.
+// Cubre: registro con contrasena, inicio de sesion social (Google),
+// sesiones con refresh token rotativo y recuperacion de contrasena.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AuthProvider {
+  GOOGLE
+}
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  /// Siempre en minusculas. Es la clave natural para vincular
+  /// una cuenta creada con contrasena y un login social posterior.
+  email         String    @unique
+  emailVerified DateTime?
+  name          String?
+  avatarUrl     String?
+  /// Nulo cuando el usuario solo se autentica con un proveedor social.
+  passwordHash  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts            Account[]
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+
+  @@map("users")
+}
+
+/// Vinculo entre un usuario local y una identidad de un proveedor externo.
+model Account {
+  id                String       @id @default(uuid()) @db.Uuid
+  userId            String       @db.Uuid
+  provider          AuthProvider
+  /// El "sub" que devuelve el proveedor. Estable e inmutable.
+  providerAccountId String
+  createdAt         DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+/// Un refresh token vivo. Se guarda solo el hash: si la base de datos
+/// se filtra, los tokens siguen sin ser utilizables.
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  tokenHash String   @unique
+  /// Todas las rotaciones de una misma sesion comparten familia.
+  /// Si se reutiliza un token ya rotado, se revoca la familia entera.
+  familyId  String   @db.Uuid
+  userAgent String?
+  ip        String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}

@@ -1,0 +1,356 @@
+/* ==========================================================================
+   FrameworkLab · Sistema de diseno
+   Glassmorphism suave sobre neutros calidos. Mobile first.
+
+   Uso desde el consumidor (Tailwind v4):
+
+     @import "tailwindcss";
+     @import "@frameworklab/ui/styles.css";
+     @source "../../node_modules/@frameworklab/ui/dist";
+
+   La ultima linea es obligatoria: sin ella Tailwind no escanea las clases
+   que usan los componentes del paquete y los estilos no se generan.
+   ========================================================================== */
+
+/* El tema oscuro se activa por clase (.dark) o por preferencia del sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+   1. Paleta cruda
+   Neutros calidos (arena, lino, cacao) + un acento terracota.
+   -------------------------------------------------------------------------- */
+:root {
+  --fl-linen-50: #fdfbf7;
+  --fl-linen-100: #f8f3ec;
+  --fl-sand-200: #f1e8dc;
+  --fl-sand-300: #e4d8c7;
+  --fl-taupe-400: #cbbaa5;
+  --fl-taupe-500: #a9947d;
+  --fl-clay-600: #806d5a;
+  --fl-cocoa-700: #5b4d40;
+  --fl-cocoa-800: #3e352c;
+  --fl-cocoa-900: #26201a;
+
+  --fl-ember-300: #eab894;
+  --fl-ember-400: #dc9a70;
+  --fl-ember-500: #c47c50;
+  --fl-ember-600: #a9643e;
+  --fl-ember-700: #8b5232;
+
+  --fl-moss-500: #6f8c5b;
+  --fl-rust-500: #b45141;
+  --fl-honey-500: #c08c40;
+  --fl-slate-500: #62798a;
+}
+
+/* --------------------------------------------------------------------------
+   2. Tokens semanticos · tema claro
+   Los componentes solo usan estos: cambiar el tema no toca ningun componente.
+   -------------------------------------------------------------------------- */
+:root {
+  --fl-bg: var(--fl-linen-100);
+  --fl-bg-tint-a: rgb(216 141 92 / 0.38); /* halo terracota */
+  --fl-bg-tint-b: rgb(163 138 110 / 0.34); /* halo arena */
+  --fl-bg-tint-c: rgb(111 140 91 / 0.22); /* halo musgo, muy tenue */
+
+  --fl-fg: var(--fl-cocoa-800);
+  --fl-fg-muted: var(--fl-clay-600);
+  --fl-fg-subtle: var(--fl-taupe-500);
+  --fl-fg-on-accent: #fffaf4;
+
+  /* Superficies de vidrio: translucidas, no transparentes. El texto encima
+     debe seguir siendo legible sobre cualquier halo del fondo. */
+  --fl-glass: rgb(255 253 250 / 0.58);
+  --fl-glass-strong: rgb(255 253 250 / 0.76);
+  --fl-glass-soft: rgb(255 253 250 / 0.42);
+  --fl-glass-border: rgb(255 255 255 / 0.62);
+  --fl-glass-edge: rgb(91 77 64 / 0.08); /* borde inferior, da grosor */
+  --fl-glass-blur: 20px;
+
+  --fl-field: rgb(255 255 255 / 0.58);
+  --fl-field-focus: rgb(255 255 255 / 0.86);
+  --fl-border: rgb(91 77 64 / 0.14);
+  --fl-border-strong: rgb(91 77 64 / 0.26);
+
+  --fl-accent: var(--fl-ember-500);
+  --fl-accent-hover: var(--fl-ember-600);
+  --fl-accent-active: var(--fl-ember-700);
+  --fl-accent-ring: rgb(196 124 80 / 0.32);
+  --fl-accent-tint: rgb(196 124 80 / 0.10);
+
+  --fl-success: var(--fl-moss-500);
+  --fl-success-tint: rgb(111 140 91 / 0.12);
+  --fl-danger: var(--fl-rust-500);
+  --fl-danger-tint: rgb(180 81 65 / 0.10);
+  --fl-warning: var(--fl-honey-500);
+  --fl-warning-tint: rgb(192 140 64 / 0.12);
+  --fl-info: var(--fl-slate-500);
+  --fl-info-tint: rgb(98 121 138 / 0.12);
+
+  /* Sombras difusas y calidas: nada de negro puro sobre neutros calidos. */
+  --fl-shadow-sm: 0 1px 2px rgb(62 53 44 / 0.06);
+  --fl-shadow-md: 0 4px 16px -4px rgb(62 53 44 / 0.10);
+  --fl-shadow-glass: 0 8px 32px -8px rgb(62 53 44 / 0.16),
+    0 2px 8px -2px rgb(62 53 44 / 0.08);
+  --fl-shadow-lift: 0 16px 48px -12px rgb(62 53 44 / 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   3. Tokens semanticos · tema oscuro
+   No es gris azulado: se mantiene la calidez bajando luminosidad.
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --fl-bg: #1a1613;
+    --fl-bg-tint-a: rgb(196 124 80 / 0.20);
+    --fl-bg-tint-b: rgb(128 109 90 / 0.18);
+    --fl-bg-tint-c: rgb(111 140 91 / 0.10);
+
+    --fl-fg: #f2e9dd;
+    --fl-fg-muted: #b8a894;
+    --fl-fg-subtle: #8b7c6b;
+    --fl-fg-on-accent: #1a1613;
+
+    --fl-glass: rgb(58 49 41 / 0.62);
+    --fl-glass-strong: rgb(58 49 41 / 0.80);
+    --fl-glass-soft: rgb(58 49 41 / 0.38);
+    --fl-glass-border: rgb(255 240 224 / 0.12);
+    --fl-glass-edge: rgb(0 0 0 / 0.24);
+
+    --fl-field: rgb(255 240 224 / 0.06);
+    --fl-field-focus: rgb(255 240 224 / 0.11);
+    --fl-border: rgb(255 240 224 / 0.12);
+    --fl-border-strong: rgb(255 240 224 / 0.24);
+
+    --fl-accent: var(--fl-ember-400);
+    --fl-accent-hover: var(--fl-ember-300);
+    --fl-accent-active: var(--fl-ember-300);
+    --fl-accent-ring: rgb(220 154 112 / 0.36);
+    --fl-accent-tint: rgb(220 154 112 / 0.14);
+
+    --fl-success: #8fae78;
+    --fl-success-tint: rgb(143 174 120 / 0.14);
+    --fl-danger: #d9796a;
+    --fl-danger-tint: rgb(217 121 106 / 0.14);
+    --fl-warning: #dcac66;
+    --fl-warning-tint: rgb(220 172 102 / 0.14);
+    --fl-info: #8aa3b4;
+    --fl-info-tint: rgb(138 163 180 / 0.14);
+
+    --fl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30);
+    --fl-shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.40);
+    --fl-shadow-glass: 0 8px 32px -8px rgb(0 0 0 / 0.50),
+      0 2px 8px -2px rgb(0 0 0 / 0.30);
+    --fl-shadow-lift: 0 16px 48px -12px rgb(0 0 0 / 0.58);
+  }
+}
+
+/* Mismo bloque para el modo oscuro forzado por clase. */
+.dark {
+  --fl-bg: #1a1613;
+  --fl-bg-tint-a: rgb(196 124 80 / 0.20);
+  --fl-bg-tint-b: rgb(128 109 90 / 0.18);
+  --fl-bg-tint-c: rgb(111 140 91 / 0.10);
+
+  --fl-fg: #f2e9dd;
+  --fl-fg-muted: #b8a894;
+  --fl-fg-subtle: #8b7c6b;
+  --fl-fg-on-accent: #1a1613;
+
+  --fl-glass: rgb(58 49 41 / 0.62);
+  --fl-glass-strong: rgb(58 49 41 / 0.80);
+  --fl-glass-soft: rgb(58 49 41 / 0.38);
+  --fl-glass-border: rgb(255 240 224 / 0.12);
+  --fl-glass-edge: rgb(0 0 0 / 0.24);
+
+  --fl-field: rgb(255 240 224 / 0.06);
+  --fl-field-focus: rgb(255 240 224 / 0.11);
+  --fl-border: rgb(255 240 224 / 0.12);
+  --fl-border-strong: rgb(255 240 224 / 0.24);
+
+  --fl-accent: var(--fl-ember-400);
+  --fl-accent-hover: var(--fl-ember-300);
+  --fl-accent-active: var(--fl-ember-300);
+  --fl-accent-ring: rgb(220 154 112 / 0.36);
+  --fl-accent-tint: rgb(220 154 112 / 0.14);
+
+  --fl-success: #8fae78;
+  --fl-success-tint: rgb(143 174 120 / 0.14);
+  --fl-danger: #d9796a;
+  --fl-danger-tint: rgb(217 121 106 / 0.14);
+  --fl-warning: #dcac66;
+  --fl-warning-tint: rgb(220 172 102 / 0.14);
+  --fl-info: #8aa3b4;
+  --fl-info-tint: rgb(138 163 180 / 0.14);
+
+  --fl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30);
+  --fl-shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.40);
+  --fl-shadow-glass: 0 8px 32px -8px rgb(0 0 0 / 0.50),
+    0 2px 8px -2px rgb(0 0 0 / 0.30);
+  --fl-shadow-lift: 0 16px 48px -12px rgb(0 0 0 / 0.58);
+}
+
+/* --------------------------------------------------------------------------
+   4. Puente con Tailwind
+   `inline` hace que las utilidades apunten a la variable, no a su valor
+   resuelto: por eso el cambio de tema se propaga sin recompilar.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-bg: var(--fl-bg);
+  --color-fg: var(--fl-fg);
+  --color-fg-muted: var(--fl-fg-muted);
+  --color-fg-subtle: var(--fl-fg-subtle);
+  --color-fg-on-accent: var(--fl-fg-on-accent);
+
+  --color-glass: var(--fl-glass);
+  --color-glass-strong: var(--fl-glass-strong);
+  --color-glass-soft: var(--fl-glass-soft);
+  --color-glass-border: var(--fl-glass-border);
+
+  --color-field: var(--fl-field);
+  --color-field-focus: var(--fl-field-focus);
+  --color-line: var(--fl-border);
+  --color-line-strong: var(--fl-border-strong);
+
+  --color-accent: var(--fl-accent);
+  --color-accent-hover: var(--fl-accent-hover);
+  --color-accent-active: var(--fl-accent-active);
+  --color-accent-tint: var(--fl-accent-tint);
+
+  --color-success: var(--fl-success);
+  --color-success-tint: var(--fl-success-tint);
+  --color-danger: var(--fl-danger);
+  --color-danger-tint: var(--fl-danger-tint);
+  --color-warning: var(--fl-warning);
+  --color-warning-tint: var(--fl-warning-tint);
+  --color-info: var(--fl-info);
+  --color-info-tint: var(--fl-info-tint);
+
+  /* Radios generosos: el vidrio pide esquinas blandas. */
+  --radius-field: 0.875rem;
+  --radius-card: 1.5rem;
+  --radius-sheet: 1.75rem;
+
+  --shadow-soft: var(--fl-shadow-sm);
+  --shadow-raised: var(--fl-shadow-md);
+  --shadow-glass: var(--fl-shadow-glass);
+  --shadow-lift: var(--fl-shadow-lift);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --animate-fl-rise: fl-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fl-fade: fl-fade 0.25s ease-out;
+  --animate-fl-drift: fl-drift 22s ease-in-out infinite;
+}
+
+@keyframes fl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Los halos del fondo respiran muy despacio: da vida sin distraer. */
+@keyframes fl-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.96);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Utilidades del sistema
+   -------------------------------------------------------------------------- */
+
+/* La capa de vidrio base. `backdrop-filter` con saturacion evita el gris
+   lavado tipico del blur sobre colores calidos. */
+@utility glass {
+  background-color: var(--fl-glass);
+  backdrop-filter: blur(var(--fl-glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--fl-glass-blur)) saturate(160%);
+  border: 1px solid var(--fl-glass-border);
+  border-bottom-color: var(--fl-glass-edge);
+  box-shadow: var(--fl-shadow-glass);
+}
+
+@utility glass-strong {
+  background-color: var(--fl-glass-strong);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--fl-glass-border);
+  border-bottom-color: var(--fl-glass-edge);
+  box-shadow: var(--fl-shadow-glass);
+}
+
+@utility glass-soft {
+  background-color: var(--fl-glass-soft);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--fl-glass-border);
+}
+
+/* Brillo de un pixel en el borde superior: simula la luz rozando el canto
+   del cristal. Es el detalle que separa "translucido" de "vidrio". */
+@utility glass-sheen {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding-top: 1px;
+    background: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.7),
+      transparent 40%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Anillo de foco unico para todo el sistema: siempre visible sobre vidrio. */
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--fl-bg),
+    0 0 0 4px var(--fl-accent-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

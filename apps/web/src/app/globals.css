@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@frameworklab/ui/styles.css";
+
+/* Sin esto Tailwind no ve las clases que usan los componentes del paquete
+   y sus estilos nunca llegan al CSS final. Se apunta al codigo fuente del
+   workspace: existe siempre, con o sin build previo del paquete. */
+@source "../../../../packages/ui/src";
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--fl-bg);
+  color: var(--fl-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* El vidrio se apoya en lo que tiene detras: si el scroll rebota y asoma el
+   fondo del navegador, el efecto se rompe. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
